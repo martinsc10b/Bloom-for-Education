@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom prototype</title>
+<meta name="description" content="Clickable prototype of Bloom, a chat-first student log for schools. Sample data only.">
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="brand"><img src="assets/logo.png" alt="Bloom"><div><b>Bloom prototype</b><span>Sample data · every student is invented</span></div></div>
+<nav class="tabs" role="tablist" aria-label="Who is using Bloom">
+<button class="tab" role="tab" id="t0" aria-selected="true" data-v="0"><i>1</i>Teacher logs</button>
+<button class="tab" role="tab" id="t1" aria-selected="false" data-v="1"><i>2</i>Advisor approves <span class="cnt" id="pc"></span></button>
+<button class="tab" role="tab" id="t2" aria-selected="false" data-v="2"><i>3</i>Student log</button>
+</nav>
+</header>
+
+<main>
+<section class="view v0 on" id="v0" role="tabpanel" aria-labelledby="t0">
+<div class="phone"><div class="scr">
+<div class="ph"><img src="assets/mark.png" alt=""><div><b>Bloom</b><span>Ms. Daniels · Grade 7 Math</span></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<form class="comp" id="form"><input id="msg" autocomplete="off" placeholder="Type what you noticed…" aria-label="Type what you noticed"><button class="btn" type="submit">Send</button></form>
+</div></div>
+<div class="side">
+<h1>Say what you noticed. Bloom does the rest.</h1>
+<p class="lead">Try it as a teacher: tap an example or type your own. Bloom finds the student, asks only for what is missing, and writes the note and the family message for an adult to approve.</p>
+<ol class="steps" id="steps">
+<li data-s="1"><i>1</i><div><b>Say it</b><span>Voice or text, in your own words.</span></div></li>
+<li data-s="2"><i>2</i><div><b>Bloom asks what’s missing</b><span>Which student, or when it happened, with one tap.</span></div></li>
+<li data-s="3"><i>3</i><div><b>Review the draft</b><span>Who, what, type, when, and a family message in respectful words.</span></div></li>
+<li data-s="4"><i>4</i><div><b>An adult approves</b><span>The advisor reviews it before anything reaches the family.</span></div></li>
+</ol>
+<p class="note" id="ainote">Examples follow a fixed script. Your own sentences are read by simple rules in this prototype.</p>
+</div>
+</section>
+
+<section class="view v1" id="v1" role="tabpanel" aria-labelledby="t1">
+<h2>Advisor: approve before it reaches families</h2>
+<p class="sub">Every log arrives complete, with the message the family will read. Edit it if you need to, then approve.</p>
+<div class="q" id="queue"></div>
+</section>
+
+<section class="view v2" id="v2" role="tabpanel" aria-labelledby="t2">
+<h2>One log per student</h2>
+<p class="sub">Everything adults noticed, in one place. When the same thing comes up again and again, Bloom shows the pattern and suggests one goal.</p>
+<div class="stu" id="stu"></div>
+<div class="sum" id="sum"></div>
+<div id="pat"></div>
+<ol class="tl" id="tl"></ol>
+</section>
+</main>
+
+</body>
+</html>
